@@ -1,0 +1,69 @@
+:root {
+  /* colours are guikit roles (guikit.css, written by deploy.sh from the desktop theme) */
+  --bg: var(--gk-bg); --fg: var(--gk-fg); --muted: var(--gk-dim); --accent: var(--gk-accent);
+  --accent2: var(--gk-ok); --danger: var(--gk-error); --card: var(--gk-panel); --border: var(--gk-border);
+  --on-accent: var(--gk-bg);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 14px; }
+#app { max-width: 960px; margin: 0 auto; padding: 0.5rem; }
+header { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 0.75rem; }
+header h1 { margin: 0; font-size: 1.25rem; color: var(--accent); }
+nav { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+nav button { background: var(--card); border: 1px solid var(--border); color: var(--fg); padding: 0.35rem 0.6rem; border-radius: 4px; cursor: pointer; }
+nav button.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+#settingsBtn { margin-left: auto; background: transparent; border: 1px solid var(--border); color: var(--fg); padding: 0.35rem 0.6rem; border-radius: 4px; cursor: pointer; }
+#settings { position: fixed; top: 10%; left: 50%; transform: translateX(-50%); background: var(--card); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; display: flex; flex-direction: column; gap: 0.75rem; min-width: 280px; z-index: 10; }
+#settings label { display: flex; flex-direction: column; gap: 0.25rem; }
+#settings input { background: var(--bg); border: 1px solid var(--border); color: var(--fg); padding: 0.35rem; border-radius: 4px; }
+#settings button { background: var(--accent); color: var(--on-accent); border: none; padding: 0.4rem; border-radius: 4px; cursor: pointer; }
+#banner { position: fixed; bottom: 0; left: 0; right: 0; background: var(--danger); color: var(--on-accent); text-align: center; padding: 0.5rem; }
+.hidden { display: none !important; }
+.section { display: flex; flex-direction: column; gap: 0.75rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; }
+.card h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+.row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.row label { display: flex; flex-direction: column; gap: 0.2rem; flex: 1 1 140px; }
+input, select, textarea { background: var(--bg); border: 1px solid var(--border); color: var(--fg); padding: 0.35rem; border-radius: 4px; font-family: inherit; }
+textarea { min-height: 60px; resize: vertical; }
+button { cursor: pointer; }
+.btn { background: var(--accent); color: var(--on-accent); border: none; padding: 0.4rem 0.7rem; border-radius: 4px; }
+.btn2 { background: var(--accent2); color: var(--on-accent); border: none; padding: 0.4rem 0.7rem; border-radius: 4px; }
+.danger { background: var(--danger); color: var(--on-accent); border: none; padding: 0.4rem 0.7rem; border-radius: 4px; }
+.small { font-size: 0.8rem; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+th, td { text-align: left; padding: 0.35rem; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: normal; }
+.chip { display: inline-block; padding: 0.15rem 0.4rem; border-radius: 999px; background: var(--border); font-size: 0.75rem; }
+.chip.pending { background: var(--gk-peach); color: var(--on-accent); }
+.chip.claimed { background: var(--accent); color: var(--on-accent); }
+.chip.done { background: var(--accent2); color: var(--on-accent); }
+.bubble { max-width: 80%; padding: 0.6rem; border-radius: 6px; margin: 0.25rem 0; }
+.bubble.you { align-self: flex-end; background: var(--accent); color: var(--on-accent); }
+.bubble.model { align-self: flex-start; background: var(--card); border: 1px solid var(--border); }
+#chatBox { display: flex; flex-direction: column; gap: 0.5rem; }
+#chatHistory { display: flex; flex-direction: column; gap: 0.25rem; }
+.chat-section { display: flex; flex-direction: column; gap: 0.5rem; height: calc(100vh - 130px); }
+.chat-header { display: flex; flex-direction: column; gap: 0.1rem; }
+.chat-header h2 { margin: 0; }
+.chat-toolbar { align-items: center; }
+.chat-history { flex: 1 1 auto; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 6px; }
+.chat-bubble { max-width: 85%; padding: 0.6rem 0.8rem; border-radius: 8px; word-break: break-word; }
+.chat-bubble.user { align-self: flex-end; background: var(--accent); color: var(--on-accent); }
+.chat-bubble.model { align-self: flex-start; background: var(--bg); border: 1px solid var(--border); }
+.chat-input-row { display: flex; gap: 0.5rem; }
+.chat-input-row textarea { flex: 1 1 auto; min-height: 44px; max-height: 160px; resize: vertical; }
+.chat-input-row button:disabled { opacity: 0.6; cursor: wait; }
+.chat-meta { margin-top: 0.25rem; color: var(--muted); }
+.trace-wrap { margin-top: 0.4rem; }
+.trace-wrap summary { cursor: pointer; color: var(--muted); }
+.trace-list { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+.trace-list li { margin-bottom: 0.4rem; }
+.trace-row { display: flex; gap: 0.4rem; align-items: baseline; flex-wrap: wrap; }
+.trace-stage { font-weight: bold; min-width: 5rem; }
+.trace-arrow { color: var(--muted); }
+.trace-strings code { background: var(--card); padding: 0.05rem 0.2rem; border-radius: 3px; }
+.trace-rule { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.trace-changed .trace-stage { color: var(--accent2); }
+.trace-unchanged .trace-stage { color: var(--muted); }
+#cthinking { color: var(--muted); }

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MorphNet</title>
+<link id="gk-css" rel="stylesheet" href="/static/guikit.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>MorphNet</h1>
+    <nav id="tabs"></nav>
+    <button id="settingsBtn">Settings</button>
+  </header>
+  <main id="main"></main>
+  <div id="banner" class="hidden"></div>
+</div>
+<div id="settings" class="hidden">
+  <label>Server token <input id="tokenInput" type="password" placeholder="optional"></label>
+  <label>Poll interval (s) <input id="pollInput" type="number" value="5" min="1"></label>
+  <button id="saveSettings">Save</button>
+</div>
+<script src="/static/guikit.js" defer></script>
+<script src="/static/chat.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

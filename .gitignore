@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+
+# MorphNet run output (checkpoints, champions, logs)
+runs/
+
+# Nix
+result
+result-*
+.direnv/

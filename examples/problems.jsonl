@@ -1,0 +1,8 @@
+{"id":"greet","input":"hello","output":"hi"}
+{"id":"ab","input":"ab","output":"ba"}
+{"id":"zero","input":"0","output":"1"}
+{"id":"cat","input":"cat","output":"dog"}
+{"id":"abc","input":"abc","output":"cba"}
+{"id":"empty","input":"","output":"x"}
+{"id":"echo","input":"zz","output":"zz"}
+{"id":"digits","input":"123","output":"321"}

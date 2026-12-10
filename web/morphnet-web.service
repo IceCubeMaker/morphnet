@@ -1,0 +1,14 @@
+[Unit]
+Description=MorphNet web UI
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/env python3 %h/morphnet-web/server.py
+Environment=MORPHNET_DATA=%h/morphnet-web/data
+Environment=MORPHNET_PORT=47720
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
